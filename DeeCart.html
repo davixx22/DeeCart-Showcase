@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f6f8f6">
+  <meta name="description" content="DeeCart od DeeSystem. Čtyři ukázkové situace pro jeden víkendový nákup.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'">
+  <title>DeeCart · Ukázka nákupu | DeeSystem</title>
+  <style>
+    *{box-sizing:border-box}
+    :root{--accent:#08794f;--ink:#122f26;--muted:#516960;--line:#e1e9e3;--pale:#e5f6ea}
+    body,h1,h2,p,fieldset{margin:0}
+    body{font:500 16px/1.5 "Segoe UI Variable","Segoe UI",system-ui,sans-serif;background:#f6f8f6;color:var(--ink);-webkit-font-smoothing:antialiased}
+    header{background:#fff;border-bottom:1px solid var(--line)}
+    .wrap{width:min(1090px,91%);margin:auto}
+    .bar,.brand,.head,.shop,.line,footer,.tag,.switch label{display:flex;align-items:center}
+    .bar,.head,footer{justify-content:space-between;gap:12px}
+    .bar{height:80px}
+    .brand{gap:10px;font-size:26px;font-weight:790;letter-spacing:-1.2px;line-height:1.04}
+    small{display:block;color:var(--muted);font-size:13px;font-weight:500;letter-spacing:0}
+    .brand small{font-size:11.5px;font-weight:600;margin-top:3px}
+    .tag{background:#fff3d4;color:#785219;border-radius:20px;padding:6px 13px;font-size:13px;font-weight:650;gap:7px}
+    .tag::before{content:"";height:7px;width:7px;background:#eda62f;border-radius:100%}
+    .hero{position:relative;display:flex;align-items:center;margin:26px 0 20px;min-height:219px;padding:30px 4%;background:linear-gradient(112deg,#ddf3e5,#e6f7ce);border-radius:26px;overflow:hidden}
+    .hero>div{width:64%;z-index:1}
+    .hero>svg{position:absolute;right:1%;width:43%;height:100%;bottom:0}
+    h1{font-size:clamp(34px,3.8vw,48px);font-weight:770;line-height:1.11;letter-spacing:-.05em}
+    h1 span{color:var(--accent)}
+    .hero p{margin-top:13px;font-size:17px;max-width:510px;color:#39594a}
+    fieldset{border:0;min-width:0;padding:0}
+    legend,.visually-hidden{position:absolute;width:1px;height:1px;opacity:0}
+    .switch{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;padding:6px;border-radius:17px;background:#e8eee9}
+    .switch label{justify-content:center;gap:10px;cursor:pointer;font-size:15px;font-weight:650;min-height:45px;padding:8px 10px;border-radius:12px;color:#43594e;transition:background .15s}
+    .switch label:hover{background:#f8faf8}
+    .switch label svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    #one:checked~.switch [for="one"],#pair:checked~.switch [for="pair"],#club:checked~.switch [for="club"],#offer:checked~.switch [for="offer"]{background:var(--accent);color:white;box-shadow:0 2px 6px #143d2420}
+    #one:focus-visible~.switch [for="one"],#pair:focus-visible~.switch [for="pair"],#club:focus-visible~.switch [for="club"],#offer:focus-visible~.switch [for="offer"],.line input:focus-visible,.head button:focus-visible{outline:3px solid #53ae89;outline-offset:3px}
+    .panels{display:grid;grid-template-columns:1.26fr 1fr;gap:20px;margin-top:20px;align-items:stretch}
+    .panel{border:1px solid var(--line);background:white;box-shadow:0 4px 17px #192c2404;border-radius:22px;padding:25px 28px;min-width:0}
+    h2{font-size:23px;letter-spacing:-.04em;font-weight:710;line-height:1.25}
+    .head{margin-bottom:11px}
+    .head button{font:inherit;font-size:13px;font-weight:600;color:var(--accent);background:none;border:0;padding:7px 0;cursor:pointer}
+    .head button:hover{text-decoration:underline}
+    .line{min-height:61px;gap:14px;cursor:pointer}
+    .line+.line{border-top:1px solid #edf1ed}
+    .line input{flex-shrink:0;margin:0;width:19px;height:19px;accent-color:var(--accent);cursor:pointer}
+    .line input:checked~.name{text-decoration:line-through;color:var(--muted)}
+    .line input:checked~svg{opacity:.55}
+    .line b{font-size:15px;display:block;font-weight:650}
+    .line .name{flex:1}
+    .food{width:41px;height:41px}
+    .to{font-size:13px;font-weight:650;border-radius:20px;padding:4px 10px}
+    .leaf{color:#057449;background:#e7f6ec}
+    .blue{color:#2553b6;background:#edf2ff}
+    .sun{color:#a63616;background:#fff0e6}
+    .plan{display:flex;flex-direction:column;justify-content:space-between}
+    .result{background:linear-gradient(115deg,#e1f6e8,#f0fae4);padding:21px 23px;border-radius:17px;margin:17px 0 9px}
+    .result small{font-size:14px;font-weight:620;color:#36604d}
+    .result strong{letter-spacing:-.05em;font-size:clamp(36px,3.3vw,44px);font-weight:760;color:#076941;line-height:1.21;display:block;margin:4px 0}
+    .result p{font-size:14px;color:#305142}
+    .shop{gap:12px;padding:13px 0}
+    .shop+.shop{border-top:1px solid var(--line)}
+    .shop b{font-size:16px;flex:1;font-weight:650}
+    .shop svg{width:36px;height:36px;border-radius:11px;padding:4px;fill:white;flex-shrink:0}
+    .shop span{font-size:14px}
+    .shop svg.leaf{background:#08794e}
+    .shop svg.blue{background:#275bd3}
+    .shop svg.sun{background:#e65622}
+    .guide{color:var(--muted);font-size:14px;padding-top:14px;border-top:1px solid var(--line);margin-top:10px}
+    .preview{display:none}
+    #one:checked~.panels .one,#pair:checked~.panels .pair,#club:checked~.panels .club,#offer:checked~.panels .offer{display:block}
+    footer{padding:21px 0 28px;font-size:13px;color:var(--muted)}
+    footer b{font-weight:680}
+    @media(max-width:920px){
+      .panel{padding:20px}
+      .panels{grid-template-columns:1.15fr 1fr;gap:14px}
+      .hero p{font-size:16px}
+      .switch label{font-size:14px;gap:5px}
+      .line{gap:9px}
+      .food{width:35px}
+      .line b{font-size:14px}
+      h2{font-size:21px}
+    }
+    @media(max-width:740px){
+      .wrap{width:min(92%,550px)}
+      .bar{height:67px}
+      .brand{font-size:22px;gap:7px}
+      .brand small{font-size:10px}
+      .brand svg{width:35px}
+      .tag{font-size:11px;padding:5px 10px}
+      .panels{grid-template-columns:minmax(0,1fr);gap:14px;margin-top:14px}
+      .hero{padding:20px 17px;margin:17px 0 14px;min-height:168px;border-radius:19px}
+      .hero>div{width:53%}
+      .hero>svg{width:47%;right:0;bottom:0;overflow:hidden}
+      h1 span{display:block}
+      h1{font-size:clamp(26px,6.6vw,35px)}
+      .hero p{font-size:13px;line-height:1.4;margin-top:9px}
+      .switch{grid-template-columns:1fr 1fr;gap:4px;padding:5px}
+      .switch label{padding:6px 4px;gap:7px;font-size:13.5px;min-height:41px}
+      .switch label svg{width:18px;height:18px}
+      .plan{grid-row:1}
+      .panel{padding:17px;border-radius:18px}
+      .result{padding:14px 18px;margin:13px 0 6px}
+      .result p,.guide{font-size:13px}
+      .shop{padding:9px 0}
+      .shop svg{width:30px;height:30px;border-radius:9px}
+      .guide{padding-top:10px;margin-top:4px}
+      .line{min-height:58px}
+      .head{margin-bottom:6px}
+      footer{flex-direction:column;gap:5px;text-align:center;padding:17px 5px 24px}
+    }
+    @media(max-width:370px){
+      .panel{padding:13px}
+      h2{font-size:19px}
+      .switch label{gap:4px;font-size:12px}
+      .hero>div{width:53%}
+      .hero p{font-size:12.5px}
+      h1{font-size:23px}
+      .food{width:31px}
+      .line{gap:6px}
+      .line b{font-size:13px}
+      .to{font-size:12px;padding:4px 7px}
+    }
+    @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+  </style>
+</head>
+<body>
+  <header><div class="wrap bar">
+    <div class="brand"><svg viewBox="0 0 44 44" width="43" height="43" aria-hidden="true">
+          <rect x="1" y="1" width="42" height="42" rx="13" fill="#087e50"/>
+          <path fill="none" stroke="#fff" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round" d="M8 12h5l4.6 14H30l4-11H14"/>
+          <path fill="#cbfb7f" d="m18 13 3-6h9l-3 6Z"/>
+          <circle fill="white" cx="19" cy="32" r="2.4"/><circle fill="white" cx="29" cy="32" r="2.4"/>
+        </svg><div>DeeCart<small>od DeeSystem</small></div></div>
+    <div class="tag">Ukázka produktu</div>
+  </div></header>
+  <main class="wrap">
+    <section class="hero">
+      <div><h1>Kam pro <span>celý nákup?</span></h1>
+        <p>Vyberte si jednu ze čtyř situací a podívejte se, kolik by stál stejný nákup na víkend.</p>
+      </div>
+      <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 510 244" width="510" height="244" fill="none">
+  <defs>
+    <linearGradient id="rim" x2=".12" y2="1">
+      <stop stop-color="#44d893"/><stop offset="1" stop-color="#07966a"/>
+    </linearGradient>
+    <linearGradient id="face" x1=".2" y1="0" x2=".8" y2=".95">
+      <stop stop-color="#0abb7f"/><stop offset="1" stop-color="#008958"/>
+    </linearGradient>
+    <linearGradient id="handle" x1=".3" y1=".1" x2=".8" y2=".9">
+      <stop stop-color="#185c48"/><stop offset="1" stop-color="#092f2b"/>
+    </linearGradient>
+    <linearGradient id="crust" x1=".08" y1=".18" x2=".8" y2=".18">
+      <stop stop-color="#ffce72"/><stop offset=".45" stop-color="#f8a23c"/><stop offset="1" stop-color="#d56617"/>
+    </linearGradient>
+    <linearGradient id="leaf" x2=".9" y2=".7">
+      <stop stop-color="#9ace35"/><stop offset="1" stop-color="#518d11"/>
+    </linearGradient>
+    <radialGradient id="apple" cx=".28" cy=".29" r=".75">
+      <stop stop-color="#ff8060"/><stop offset=".52" stop-color="#f64929"/><stop offset="1" stop-color="#cb230e"/>
+    </radialGradient>
+    <linearGradient id="carrot" x2=".9" y2=".2">
+      <stop stop-color="#ffb534"/><stop offset="1" stop-color="#fa5b11"/>
+    </linearGradient>
+    <linearGradient id="tag" x2=".9" y2=".8">
+      <stop stop-color="#ffcc57"/><stop offset="1" stop-color="#ff9326"/>
+    </linearGradient>
+    <path id="spark" d="M0-15C2-4 4-2 14 0 4 2 2 4 0 15-2 4-4 2-14 0-4-2-2-4 0-15"/>
+    <g id="slot"><rect width="14" height="47" rx="7" fill="#006246"/><path d="M2 42Q7 49 12 42V7A5 5 0 0 0 2 7Z" fill="#00553f"/><path d="M1 43Q7 51 13 43" stroke="#55cd92" stroke-width="2"/></g>
+  </defs>
+  <circle cx="266" cy="148" r="128" fill="#d2ed91"/>
+  <path d="M-5 212C13 164 83 178 79 209 76 231 13 221 38 181 56 151 111 164 133 145M356 86C396 91 437 74 436 49 436 32 413 38 421 62 429 83 461 89 492 70" stroke="#76b898" stroke-width="1.7" stroke-dasharray="5 6" stroke-linecap="round"/>
+  <g fill="#179969">
+    <use href="#spark" transform="translate(82 92) scale(.92)"/>
+    <use href="#spark" transform="translate(374 40) scale(.88)"/>
+    <use href="#spark" transform="translate(458 171) scale(.6)"/>
+  </g>
+  <g fill="#ffac27"><use href="#spark" transform="translate(119 48) scale(.58)"/><use href="#spark" transform="translate(108 179) scale(.76)"/><use href="#spark" transform="translate(404 205) scale(.9)"/></g>
+  <ellipse cx="273" cy="228" rx="155" ry="10" fill="#286334" opacity=".12"/>
+  <ellipse cx="274" cy="225" rx="111" ry="6" fill="#204426" opacity=".18"/>
+  <g transform="rotate(-5 265 155)">
+    <path d="M137 119 188 101H370L344 136H137Z" fill="#005841"/>
+    <path d="M178 114 218 51Q223 42 239 41L316 45Q325 45 329 60L351 118" stroke="#12553c" stroke-width="11"/>
+
+    <g transform="rotate(-18 182 91)">
+      <path d="M167 164C155 119 151 55 161 26 170-2 198-4 207 25 218 67 210 119 203 161Z" fill="url(#crust)"/>
+      <path d="M165 37C161 24 174 8 189 12 180 19 176 33 175 43Z" fill="#ffd98c"/>
+      <path d="M204 30C190 30 166 48 164 55Q189 55 204 30ZM208 61Q180 63 162 89 187 86 208 61ZM210 93Q185 94 163 120 195 113 210 93Z" fill="#ffdf94"/>
+      <path d="M165 55Q184 54 201 36M164 89Q181 89 206 66M164 120Q188 117 206 98" stroke="#bb5e1b" stroke-width="3" stroke-linecap="round"/>
+      <path d="m193 21 3 2m-13 9 2-3m13 23 3-3m-32 19 4-2m24 25 4-3m-31 13 3-4" stroke="#a95716" stroke-width="2.2" stroke-linecap="round"/>
+    </g>
+
+    <path d="M260 118Q228 47 257 48C243 17 269 17 280 31 293-4 319 20 307 44 345 22 357 55 320 79L305 133Z" fill="#318248"/>
+    <path d="m283 96 10-66m-7 32-19-20m17 37 39-27" stroke="#90c448" stroke-width="3" stroke-linecap="round"/>
+    <g transform="rotate(22 332 95)">
+      <path d="M332 75Q296 40 310 25 324 14 331 58 328 0 347 5 363 8 339 58 357 20 369 32 380 46 332 75Z" fill="#2a945a"/>
+      <path d="M310 85Q310 64 336 63T360 86L337 170Q329 181 325 162Z" fill="url(#carrot)"/>
+      <path d="M312 86h18m12 13h12m-36 11h10" stroke="#e7680c" stroke-width="4" stroke-linecap="round"/>
+    </g>
+
+    <g transform="rotate(9 244 81)">
+      <path d="M212 63 226 39H269L280 63V148H212Z" fill="#fffdf3"/>
+      <path d="M223 31H268V42H223Z" fill="#57b5f7"/>
+      <path d="M212 64 224 42H268L252 64Z" fill="#def0ff"/>
+      <path d="m252 64 16-22 12 22v82h-28Z" fill="#99caf1"/>
+      <path d="m269 43 2 19h8Z" fill="#4a8fcb"/>
+      <path d="M213 111Q226 91 252 103V143H213Z" fill="#53aceb"/>
+      <path d="M252 103 280 109V142H252Z" fill="#1e77bd"/>
+      <path d="M233 70Q217 88 232 92 250 92 233 70Z" fill="#459ce7"/>
+      <path d="M228 85Q228 89 232 89" stroke="white" stroke-width="2" stroke-linecap="round"/>
+    </g>
+    <path d="M334 135C333 118 357 54 380 65Q393 71 387 90C415 74 431 103 397 116 422 139 378 151 354 145Z" fill="url(#leaf)"/>
+    <path d="M355 138Q371 112 403 99M376 115V84M384 109L400 111" stroke="#4b8a2d" stroke-width="3" stroke-linecap="round"/>
+    <path d="M135 152Q87 147 109 121C78 100 113 78 134 99 125 71 160 71 170 114 178 86 200 104 182 144Z" fill="#87c537"/>
+    <path d="M163 146 117 106m24 20-2-22m4 23-26 1" stroke="#478b37" stroke-width="3" stroke-linecap="round"/>
+    <path d="M268 111Q274 71 305 90C326 78 344 101 331 130L274 143Z" fill="url(#apple)"/>
+    <path d="M306 91Q313 76 295 69M307 88Q309 67 331 70 326 87 307 88Z" stroke="#296733" stroke-width="4" fill="#35813f" stroke-linecap="round"/>
+    <path d="M277 107Q279 99 286 97" stroke="#ffae90" stroke-width="4" stroke-linecap="round"/>
+    <path d="M178 125Q184 99 208 111 231 101 242 135Z" fill="#f35f2d"/>
+    <path d="m205 112-14-6 14 1 4-11 3 11 13-1-12 5 5 7-11-5-8 5Z" fill="#3b7e26"/>
+
+    <path d="M141 131 166 207Q168 218 182 219L314 226Q325 226 330 216L353 135Z" fill="url(#face)"/>
+    <path d="M324 222 354 209Q365 205 368 195L391 119 344 132Z" fill="#006d4c"/>
+    <path d="M147 147 341 153 339 161 149 155Z" fill="#00704f" opacity=".6"/>
+    <path d="M171 212 322 219 317 225 180 220Z" fill="#057c53"/>
+    <g transform="matrix(1 .04 .22 1 164 157)"><use href="#slot"/><use href="#slot" x="27"/></g>
+    <g transform="matrix(1 .04 .08 1 220 159)"><use href="#slot"/><use href="#slot" x="27"/></g>
+    <g transform="matrix(1 .04 -.14 1 278 161)"><use href="#slot"/><use href="#slot" x="27"/></g>
+    <path d="m355 158-12 43m27-49-12 43" stroke="#003f34" stroke-width="8" stroke-linecap="round"/>
+    <path d="M130 125Q130 119 137 119L346 128 347 153 136 144Q130 144 130 138Z" fill="url(#rim)"/>
+    <path d="m346 128 48-17q6-2 5 4l-2 14q0 4-5 6l-45 18Z" fill="#07825c"/>
+    <path d="M134 121 346 130 392 113" stroke="#5fe4a9" stroke-width="3" stroke-linecap="round"/>
+    <path d="M239 138 311 60Q318 53 328 53H359Q370 53 373 64L380 118" stroke="url(#handle)" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="m239 132 70-74q6-8 16-8h32" stroke="#34836d" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="239" cy="136" r="12" fill="#0b503e"/><circle cx="239" cy="136" r="6" fill="#7eddb1"/>
+
+    <path d="M371 118Q423 137 382 144 351 149 363 124" stroke="#674820" stroke-width="2.5"/>
+    <g transform="rotate(-16 387 155)">
+      <path d="M355 137Q355 133 359 132L382 128Q386 128 391 132L423 167Q428 172 423 176L395 202Q389 207 384 201L354 165Q351 162 352 157Z" fill="#c8640b"/>
+      <path d="M356 133Q356 129 360 128L383 124Q387 124 392 128L424 163Q429 168 424 172L396 198Q390 203 385 197L355 161Q352 158 353 153Z" fill="url(#tag)"/>
+      <circle cx="367" cy="140" r="5" fill="#8a5922"/>
+      <path d="M368 139Q382 119 370 113" stroke="#684b25" stroke-width="2.5" stroke-linecap="round"/>
+      <g transform="rotate(-40 391 162)" stroke="#fff9e6" stroke-width="4.3" stroke-linecap="round">
+        <path d="m382 174 18-24"/><circle cx="382.5" cy="154" r="4.5"/><circle cx="400" cy="170" r="4.5"/>
+      </g>
+    </g>
+  </g>
+</svg>
+    </section>
+    <fieldset>
+      <legend>Vyberte si ukázkovou situaci</legend>
+      <input class="visually-hidden" type="radio" name="show" id="one">
+      <input class="visually-hidden" type="radio" name="show" id="pair" checked>
+      <input class="visually-hidden" type="radio" name="show" id="club">
+      <input class="visually-hidden" type="radio" name="show" id="offer">
+      <div class="switch">
+        <label for="one"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13v8h16v-8M4 3h16l2 6a3.3 3.3 0 0 1-6.6 0 3.4 3.4 0 0 1-6.8 0A3.3 3.3 0 0 1 2 9Zm5 18v-6h6v6"/></svg>Jeden obchod</label>
+        <label for="pair"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M9 6h8a3 3 0 0 1 0 6H7a3 3 0 0 0 0 6h8"/></svg>Dvě zastávky</label>
+        <label for="club"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h4"/></svg>Klubové ceny</label>
+        <label for="offer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h9l9 9-8 8-10-10Z"/><circle cx="8" cy="8" r="1"/></svg>Nová akce</label>
+      </div>
+      <div class="panels">
+        <form class="panel" autocomplete="off">
+          <div class="head"><h2>Seznam na víkend</h2><button type="reset">Zrušit zaškrtnutí</button></div>
+          <label class="line"><input type="checkbox" aria-label="Polotučné mléko">
+            <svg class="food" aria-hidden="true" viewBox="0 0 64 64"><g transform="rotate(6 32 32)"><path fill="#92c6ea" d="M15 17 24 6h25l2 12v38l-12 5-24-4Z"/><path fill="#e1eff8" d="M15 18h24v43l-24-4Z"/><path fill="#3180ca" d="m15 19 8-12h25l-9 12Z"/><path fill="#195ba8" d="M23 3h25v6H23Z"/><ellipse cx="30" cy="13" rx="6" ry="3" fill="#fff"/><path fill="#2783ce" d="M15 45q5-6 12-1t12-1v18l-24-4Z"/><path fill="#135aa2" d="m39 43 12-6v19l-12 5Z"/><path fill="#3ba2e4" d="M27 25q-12 14 0 14t0-14"/><path stroke="#bce6ff" stroke-width="1.8" d="m44 23 4-2m-4 5 4-2m-4 5 4-2"/></g></svg>
+            <span class="name"><b>Polotučné mléko</b><small>2 × 1 l</small></span>
+            <span class="preview one to leaf">Lístek</span>
+            <span class="preview pair to leaf">Lístek</span>
+            <span class="preview club to blue">Modro</span>
+            <span class="preview offer to blue">Modro</span>
+          </label>
+          <label class="line"><input type="checkbox" aria-label="Kváskový chléb">
+            <svg class="food" aria-hidden="true" viewBox="0 0 64 64"><g transform="rotate(-25 32 32)"><path fill="#aa5216" d="M3 35C1 8 61 5 61 35c1 24-58 24-58 0"/><path fill="#df8429" d="M3 31C8 3 62 10 61 35 50 48 6 49 3 31"/><path fill="#f3a844" d="M8 34C4 18 37 5 52 21 61 38 16 45 8 34"/><path stroke="#ffe0a2" stroke-width="5" stroke-linecap="round" d="M16 20q6 4 4 10m8-14q7 6 5 14m8-14q5 4 5 12"/><path stroke="#f4c27e" stroke-width="2" d="m14 36 2-1m6 4 3-2m17-2 2-2m9-3 2-2"/></g></svg>
+            <span class="name"><b>Kváskový chléb</b><small>500 g</small></span>
+            <span class="preview one to leaf">Lístek</span>
+            <span class="preview pair to blue">Modro</span>
+            <span class="preview club to blue">Modro</span>
+            <span class="preview offer to blue">Modro</span>
+          </label>
+          <label class="line"><input type="checkbox" aria-label="Vejce M">
+            <svg class="food" aria-hidden="true" viewBox="0 0 64 64"><path fill="#b9ac8e" d="m2 29 19-10 41 8v14L40 55 5 46Z"/><g fill="#ce8146" stroke="#ffe4ae" stroke-width="1.5"><ellipse cx="23" cy="23" rx="8" ry="11"/><ellipse cx="38" cy="25" rx="8" ry="11"/><ellipse cx="53" cy="28" rx="8" ry="11"/><ellipse fill="#ebb06d" cx="12" cy="29" rx="8" ry="11"/><ellipse fill="#ffcf8e" cx="27" cy="32" rx="8" ry="11"/><ellipse fill="#e9a364" cx="42" cy="35" rx="8" ry="11"/></g><path fill="#dfd5ba" d="m2 29 11 5 6-3 9 6 7-2 8 6 18-11 2 5-20 15-39-8Z"/><path fill="#a89878" d="M43 43 63 32l-4 11-16 12Z"/><path fill="#c1b399" d="m4 39 39 7v9L7 48Z"/></svg>
+            <span class="name"><b>Vejce M</b><small>10 ks</small></span>
+            <span class="preview one to leaf">Lístek</span>
+            <span class="preview pair to leaf">Lístek</span>
+            <span class="preview club to sun">Slunko</span>
+            <span class="preview offer to blue">Modro</span>
+          </label>
+          <label class="line"><input type="checkbox" aria-label="Máslo">
+            <svg class="food" aria-hidden="true" viewBox="0 0 64 64"><path fill="#edb02e" d="m3 25 36-9 22 10v17l-39 9-19-9Z"/><path fill="#ffdf64" d="m3 25 37-9 21 10-39 10Z"/><path fill="#ffca3d" d="m22 36 39-10v17l-39 9Z"/><path fill="#fff4ce" d="m14 22 18-4 21 10v17l-19 4V32Z"/><path fill="#195899" d="m34 34 19-4v8l-19 4ZM4 26l16 8v8L4 34Z"/><path fill="#e3a024" d="m22 24 10-2 11 6-10 2Z"/></svg>
+            <span class="name"><b>Máslo</b><small>250 g</small></span>
+            <span class="preview one to leaf">Lístek</span>
+            <span class="preview pair to blue">Modro</span>
+            <span class="preview club to blue">Modro</span>
+            <span class="preview offer to blue">Modro</span>
+          </label>
+          <label class="line"><input type="checkbox" aria-label="Banány">
+            <svg class="food" aria-hidden="true" viewBox="0 0 64 64"><path fill="#daa10a" d="M45 6Q51 31 6 36C-5 43 60 59 51 9Z"/><path fill="#ffdf39" d="M43 6Q47 31 6 36C5 46 58 47 49 9Z"/><path fill="#e8aa0f" d="M48 11Q57 37 7 45C9 59 65 54 53 12Z"/><path fill="#ffe458" d="M47 10Q51 36 7 45C13 53 65 49 51 10Z"/><path fill="#e7a511" d="M51 12Q61 36 17 55C27 66 66 47 56 13Z"/><path fill="#ffda16" d="M49 10Q60 36 17 55C29 59 64 41 54 13Z"/><path fill="#7e8d24" d="m50 17-7-9-1-6 8 1 2 6 4 5Z"/><path stroke="#67421a" stroke-width="4" d="M41 3h8M5 35l1 4m0 5 2 4m8 6 3 3"/></svg>
+            <span class="name"><b>Banány</b><small>1 kg</small></span>
+            <span class="preview one to leaf">Lístek</span>
+            <span class="preview pair to leaf">Lístek</span>
+            <span class="preview club to sun">Slunko</span>
+            <span class="preview offer to blue">Modro</span>
+          </label>
+          <label class="line"><input type="checkbox" aria-label="Mletá káva">
+            <svg class="food" aria-hidden="true" viewBox="0 0 64 64"><g transform="rotate(-8 32 32)"><path fill="#391d18" d="m14 6 36-2-3 14 4 40-38 2 4-31Z"/><path fill="#86452b" d="M14 5h34l-6 8 1 42-29 3 4-26Z"/><path fill="#51271b" d="M16 12h27v34l-27 4Z"/><path fill="#edbb69" d="m16 15 27-1v5H16Zm-2 35 30-4v6l-30 3Z"/><ellipse fill="#e5b370" cx="30" cy="32" rx="9" ry="10"/><path d="M33 25q-8 3-5 8t-3 6" stroke="#502719" fill="none" stroke-width="2.8"/></g></svg>
+            <span class="name"><b>Mletá káva</b><small>250 g</small></span>
+            <span class="preview one to leaf">Lístek</span>
+            <span class="preview pair to leaf">Lístek</span>
+            <span class="preview club to blue">Modro</span>
+            <span class="preview offer to blue">Modro</span>
+          </label>
+        </form>
+        <section class="panel plan">
+          <div aria-live="polite">
+            <h2>Váš plán nákupu</h2>
+            <div class="preview one">
+              <div class="result"><small>Celkem v jednom obchodě</small><strong>338,30 Kč</strong><p>Vše ze seznamu pořídíte v Lístku.</p></div>
+              <div class="shop"><svg class="leaf" viewBox="0 0 36 36" aria-hidden="true"><path d="M7 25C.5 10 15 7 28 5c1 10-1 24-16 22l10-15Z"/><path d="M6 29 18 16" stroke="white" stroke-width="2.8" stroke-linecap="round"/></svg><b>Lístek</b><span>338,30 Kč</span></div>
+            </div>
+            <div class="preview pair">
+              <div class="result"><small>Celkem za dvě zastávky</small><strong>323,30 Kč</strong><p>Ušetříte 15 Kč oproti nákupu v Lístku.</p></div>
+              <div class="shop"><svg class="leaf" viewBox="0 0 36 36" aria-hidden="true"><path d="M7 25C.5 10 15 7 28 5c1 10-1 24-16 22l10-15Z"/><path d="M6 29 18 16" stroke="white" stroke-width="2.8" stroke-linecap="round"/></svg><b>Lístek</b><span>245,50 Kč</span></div>
+              <div class="shop"><svg class="blue" viewBox="0 0 36 36" aria-hidden="true"><path d="m4 26 6-17h4l4 9 5-9h4l5 17h-6l-2-9-5 9h-3l-4-9-3 9Z"/></svg><b>Modro</b><span>77,80 Kč</span></div>
+            </div>
+            <div class="preview club">
+              <div class="result"><small>Celkem s klubovými kartami</small><strong>295,30 Kč</strong><p>V obou prodejnách využijete věrnostní kartu.</p></div>
+              <div class="shop"><svg class="blue" viewBox="0 0 36 36" aria-hidden="true"><path d="m4 26 6-17h4l4 9 5-9h4l5 17h-6l-2-9-5 9h-3l-4-9-3 9Z"/></svg><b>Modro</b><span>225,50 Kč</span></div>
+              <div class="shop"><svg class="sun" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="7"/><path d="M18 4v3m0 22v3M4 18h3m22 0h3M8 8l2 2m16 16 2 2M8 28l2-2m16-16 2-2" stroke="white" stroke-width="3" stroke-linecap="round"/></svg><b>Slunko</b><span>69,80 Kč</span></div>
+            </div>
+            <div class="preview offer">
+              <div class="result"><small>Celkem po změně nabídky</small><strong>319,30 Kč</strong><p>Modro zlevnilo kávu. Teď se vyplatí pořídit tam celý nákup.</p></div>
+              <div class="shop"><svg class="blue" viewBox="0 0 36 36" aria-hidden="true"><path d="m4 26 6-17h4l4 9 5-9h4l5 17h-6l-2-9-5 9h-3l-4-9-3 9Z"/></svg><b>Modro</b><span>319,30 Kč</span></div>
+            </div>
+          </div>
+          <p class="guide">V obchodě si můžete jednotlivé položky odškrtávat. U každé najdete název prodejny.</p>
+        </section>
+      </div>
+    </fieldset>
+  </main>
+  <footer class="wrap"><b>DeeCart od DeeSystem</b><span>Předem připravené ukázky se smyšlenými obchody a cenami.</span></footer>
+</body>
+</html>
